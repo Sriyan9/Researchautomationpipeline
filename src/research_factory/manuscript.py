@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from .canonical import read_json, sha256_file, sha256_value, write_json
 from .events import DEMO_TIMESTAMP, record_event
@@ -32,7 +32,9 @@ def render_manuscript(run_dir: str | Path) -> tuple[Path, dict[str, Any]]:
             raise RuntimeError(f"Supported claim {required} is required by the strict template")
     template_dir = Path(__file__).with_name("templates")
     environment = Environment(
-        loader=FileSystemLoader(template_dir), undefined=StrictUndefined, autoescape=False
+        loader=FileSystemLoader(template_dir),
+        undefined=StrictUndefined,
+        autoescape=select_autoescape(default=True),
     )
     template = environment.get_template("draft.md.j2")
     draft = (
