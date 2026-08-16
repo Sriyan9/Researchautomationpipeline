@@ -1,0 +1,49 @@
+# {{ title }}
+
+> **DRAFT — HUMAN REVIEW REQUIRED — SYNTHETIC DEMO — NON-PUBLISHABLE**
+
+## Abstract
+
+This demonstration evaluated three pre-specified baseline classifiers on a synthetic
+gene-expression dataset. {{ claims.C001 }} {{ claims.C002 }} These results demonstrate
+the pipeline mechanics only and do not establish biological, clinical, or causal findings.
+
+## Introduction
+
+Complex representation-learning methods should be compared with simple baselines under
+a plan frozen before results are observed. This synthetic example tests the evidence and
+provenance machinery without using human data.
+
+## Methods
+
+The deterministic dataset contained {{ samples }} synthetic samples, {{ features }} simulated
+gene features, and {{ classes }} balanced classes. Patients were assigned to train and test
+sets before preprocessing. The frozen plan required majority prediction, standardized
+logistic regression, and standardized PCA followed by logistic regression. All reported
+metrics were independently recomputed from sample-level predictions.
+
+## Results
+
+{{ claims.C001 }}
+
+{{ claims.C002 }}
+
+![Audited model comparison](../figures/model_comparison.png)
+
+## Discussion
+
+The comparison is intentionally modest. A passing integrity audit means that the stored
+metrics agree with the predictions and that the checked leakage controls passed. It does
+not establish novelty, external validity, or clinical utility.
+
+## Limitations
+
+The data are synthetic, the analysis uses one held-out split, uncertainty intervals are
+not estimated, and no independent cohort is evaluated. A prohibited clinical-utility
+claim remains visible in the claims ledger to demonstrate fail-closed claim handling.
+
+## Data and code availability
+
+The dataset is generated locally by deterministic source code. The run directory contains
+the frozen plan, checksums, predictions, audit report, claims ledger, figure provenance,
+and sentence-level trace file.

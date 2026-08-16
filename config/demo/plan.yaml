@@ -1,0 +1,29 @@
+schema_version: "1.0"
+plan_id: demo-plan-v1
+purpose: demonstration
+question_id: demo-expression-classification
+dataset_id: synthetic-expression-v1
+primary_metric: balanced_accuracy
+secondary_metrics:
+  - accuracy
+  - macro_precision
+  - macro_recall
+models:
+  - majority
+  - logistic
+  - pca_logistic
+split:
+  unit: patient
+  test_fraction: 0.25
+  seed: 1729
+random_seeds:
+  - 11
+negative_controls:
+  - shuffled_labels
+preprocessing:
+  standardize: true
+  pca_components: 12
+claims:
+  causal_language: prohibited
+  clinical_language: prohibited
+demo_only: true

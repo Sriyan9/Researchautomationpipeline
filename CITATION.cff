@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Research Factory"
+type: software
+version: 0.1.0
+date-released: 2026-08-15
+license: MIT
+authors:
+  - name: "Research Factory contributors"

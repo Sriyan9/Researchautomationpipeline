@@ -1,0 +1,8 @@
+schema_version: "1.0"
+question_id: demo-expression-classification
+domain: synthetic cancer transcriptomics
+question: Do pre-specified linear baselines distinguish three synthetic expression classes?
+question_type: multiclass classification
+clinical_claims: prohibited
+allowed_data:
+  - synthetic only

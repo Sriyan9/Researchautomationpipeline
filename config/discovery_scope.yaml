@@ -1,0 +1,15 @@
+schema_version: "1.0"
+domain: cancer transcriptomics
+question_types:
+  - cancer classification
+allowed_access:
+  - public_unrestricted
+allowed_organisms:
+  - Homo sapiens
+preferred_sources:
+  - NCBI GEO
+  - GDC/TCGA
+  - PubMed/PMC
+  - Crossref
+clinical_claims: prohibited
+candidate_status: candidate_only
