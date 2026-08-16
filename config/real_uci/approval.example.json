@@ -1,0 +1,9 @@
+{
+  "approval_basis": "Replace with the human review decision for this exact plan.",
+  "approved_at": "Replace with an ISO-8601 timestamp",
+  "gate": "question_and_experiment_plan",
+  "scope": "EXPLORATORY_REAL_DATA_NON_CLINICAL",
+  "status": "WAITING_FOR_HUMAN",
+  "subject_sha256": "computed-by-runner-after-approval",
+  "user_instruction": "Replace with the approving instruction"
+}

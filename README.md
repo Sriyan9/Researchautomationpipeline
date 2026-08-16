@@ -26,8 +26,52 @@ For the exact Python 3.13 environment used to verify this release, install
 
 The same pipeline can be run through `python run_pipeline.py ...`. The demo approval
 is valid only for synthetic data with `purpose: demonstration`; its manuscript is
-marked non-publishable. Real data runs must use explicit human approvals (not yet
-automated by this MVP).
+marked non-publishable. Real data runs must use explicit human approvals. A reusable
+runner for the public UCI TCGA PANCAN extract is described below.
+
+## Real UCI TCGA PANCAN run
+
+The guarded real-data runner uses UCI dataset 401: 801 real tumor samples, 20,531
+anonymized RNA-seq expression features, and five tumor-type labels. The public source
+is CC BY 4.0. The runner verifies its checksum, freezes the plan, requires an explicit
+approval record, fits preprocessing only on training rows, runs three baselines over
+five seeds, performs 20 shuffled-label controls, recomputes metrics from predictions,
+and writes a review-gated paper draft.
+
+Start a new run from the repository root:
+
+```bash
+RUN_ID=uci-pancan-$(date +%Y%m%d-%H%M%S)
+mkdir -p "runs/$RUN_ID"/{data/raw,data/source,plan,question}
+
+curl -L --fail \
+  'https://archive.ics.uci.edu/static/public/401/gene%2Bexpression%2Bcancer%2Brna%2Bseq.zip' \
+  -o "runs/$RUN_ID/data/raw/uci-pancan.zip"
+shasum -a 256 "runs/$RUN_ID/data/raw/uci-pancan.zip"
+
+unzip -q "runs/$RUN_ID/data/raw/uci-pancan.zip" -d "runs/$RUN_ID/data/raw/unpacked"
+tar -xzf "runs/$RUN_ID/data/raw/unpacked/TCGA-PANCAN-HiSeq-801x20531.tar.gz" \
+  -C "runs/$RUN_ID/data/source"
+
+cp config/real_uci/plan.yaml "runs/$RUN_ID/plan/authoring.yaml"
+cp config/real_uci/question.yaml "runs/$RUN_ID/question/question.yaml"
+cp config/real_uci/approval.example.json "runs/$RUN_ID/plan/approval.json"
+```
+
+Review the question and plan before seeing results. Then replace the approval
+template's placeholders and set `status` to `approved`. Run:
+
+```bash
+MPLCONFIGDIR=/tmp/research-factory-mpl python scripts/run_real_uci.py \
+  --run-dir "runs/$RUN_ID" \
+  --source-dir "runs/$RUN_ID/data/source" \
+  --archive "runs/$RUN_ID/data/raw/uci-pancan.zip"
+```
+
+Open `runs/$RUN_ID/run_manifest.json`, `audit/report.json`, and `paper/draft.md`.
+Never reuse a populated run directory: each rerun gets a new `RUN_ID`. This extract
+does not expose patient identifiers, so sample IDs are only split proxies; perfect
+internal performance requires independent replication and is not clinical validity.
 
 ## Live discovery adapters
 
