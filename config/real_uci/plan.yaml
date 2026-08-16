@@ -1,0 +1,50 @@
+schema_version: "1.0"
+plan_id: uci-pancan-real-v1
+purpose: exploratory_real_data
+question_id: uci-pancan-baseline-comparison
+dataset:
+  repository: UCI Machine Learning Repository
+  dataset_id: 401
+  doi: 10.24432/C5R88H
+  source_url: https://archive.ics.uci.edu/static/public/401/gene%2Bexpression%2Bcancer%2Brna%2Bseq.zip
+  archive_sha256: 06bbb28393ed85b4365f461f20ad75996f2579af4a047945c038ec27386e3bfb
+  access: public_unrestricted
+  license: CC BY 4.0
+  expected_samples: 801
+  expected_features: 20531
+primary_metric: balanced_accuracy
+secondary_metrics: [accuracy, macro_precision, macro_recall]
+models: [majority, logistic, pca_logistic]
+split:
+  method: stratified_holdout
+  test_fraction: 0.20
+  random_seed: 1729
+  unit: anonymized_sample_as_patient_proxy
+preprocessing:
+  variance_filter:
+    fit_scope: training_only
+    top_features: 2000
+  standardization:
+    fit_scope: training_only
+  pca:
+    fit_scope: training_only
+    components: 50
+    solver: randomized
+random_seeds: [11, 22, 33, 44, 55]
+uncertainty:
+  bootstrap_replicates: 2000
+  confidence_level: 0.95
+negative_controls:
+  shuffled_labels:
+    permutations: 20
+    model: logistic
+    maximum_balanced_accuracy: 0.30
+claims_policy:
+  external_validation: absent
+  patient_identity_verification: unavailable_in_uci_extract
+  clinical_language: prohibited
+  causal_language: prohibited
+  novelty_language: prohibited
+compute:
+  device: CPU
+  maximum_training_hours: 6

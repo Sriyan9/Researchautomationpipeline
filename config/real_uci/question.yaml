@@ -1,0 +1,11 @@
+schema_version: "1.0"
+question_id: uci-pancan-baseline-comparison
+domain: cancer transcriptomics
+question: >-
+  On a fixed held-out subset of the UCI TCGA PANCAN HiSeq data, do logistic
+  regression or PCA plus logistic regression improve balanced accuracy over a
+  majority-class baseline?
+scope: exploratory_methodological
+clinical_claims: prohibited
+causal_claims: prohibited
+novelty_claims: prohibited
